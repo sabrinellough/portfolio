@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabrine_Ellough_Portfolio-v3 – Ingénieure systèmes embarqués et IoT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#26D9C4; --on-brand:#06302C;
+  --bg:#F0FCFA; --surface:#FFFFFF; --ink:#0F3B38; --muted:#3F6F69; --line:#BDE8E1;
+  --green:#0B7F74; --green-soft:#D9F6F1; --amber:#FF9E80; --soft2:#E3FAF6;
+  --shadow:0 10px 30px -10px rgba(15, 59, 56, 0.08);
+  --shadow-hover:0 18px 38px -12px rgba(11, 127, 116, 0.18);
+  --display:"Fraunces",Georgia,serif;
+  --text:"DM Sans","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A2523;--surface:#113532;--ink:#E6FBF8;--muted:#9FCFC8;--line:#1F5750;
+    --green:#26D9C4;--green-soft:#17443F;--amber:#FF9E80;--soft2:#133B37;
+    --shadow:0 10px 30px -10px rgba(0, 0, 0, 0.4);
+    --shadow-hover:0 18px 38px -12px rgba(38, 217, 196, 0.15);
+    color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A2523;--surface:#113532;--ink:#E6FBF8;--muted:#9FCFC8;--line:#1F5750;
+  --green:#26D9C4;--green-soft:#17443F;--amber:#FF9E80;--soft2:#133B37;
+  --shadow:0 10px 30px -10px rgba(0, 0, 0, 0.4);
+  --shadow-hover:0 18px 38px -12px rgba(38, 217, 196, 0.15);
+  color-scheme:dark
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--text);transition:background-color .35s ease,color .35s ease;overflow-x:hidden}
+
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--green),var(--brand),var(--amber));z-index:100;transition:width .1s ease-out}
+
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.14;pointer-events:none;animation:floatBg 45s linear infinite}
+@keyframes floatBg{0%{transform:translateY(0)}50%{transform:translateY(-24px)}100%{transform:translateY(0)}}
+
+a{color:var(--green);transition:color .2s ease}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+section{padding:64px 0 12px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+h2{font-size:2.1rem;font-weight:600;margin-bottom:26px;position:relative;display:inline-block}
+h2::after{content:"";display:block;width:44px;height:4px;background:var(--brand);border-radius:4px;margin-top:8px}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+
+nav{
+  position:sticky;top:12px;z-index:50;
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  padding:10px 14px;margin:12px 0;
+  background:color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:99px;
+  box-shadow:var(--shadow);
+}
+nav a{color:var(--ink);text-decoration:none;padding:6px 16px;border-radius:99px;font-weight:500;transition:all .25s ease}
+nav a:hover{background:var(--soft2);transform:translateY(-1px)}
+nav a.on{background:var(--brand);color:var(--on-brand);font-weight:600}
+
+.hero{
+  position:relative;overflow:hidden;
+  padding:44px 36px 40px;margin-top:14px;border-radius:32px;
+  background:radial-gradient(circle at 88% 12%,var(--soft2),transparent 55%),radial-gradient(circle at 5% 100%,var(--green-soft),transparent 55%),var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  animation:heroIn .8s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-soft);color:var(--ink);
+  font-size:.86rem;font-weight:600;padding:5px 14px;border-radius:99px;margin-bottom:14px;
+}
+.pulse-dot{
+  width:9px;height:9px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 0 rgba(38,217,196,.7);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(38,217,196,.7)}70%{box-shadow:0 0 0 9px rgba(38,217,196,0)}100%{box-shadow:0 0 0 0 rgba(38,217,196,0)}}
+.hero h1{font-size:clamp(2.6rem,7.5vw,4.6rem);font-weight:700;letter-spacing:-.02em}
+
+/* Effet lumière animé sur le titre du rôle */
+.role{
+  position:relative;
+  display:inline-block;
+  font-family:var(--display);
+  font-size:clamp(1.2rem,3vw,1.65rem);
+  margin:10px 0 18px;
+  font-weight:600;
+  background:linear-gradient(
+    110deg,
+    var(--green) 0%,
+    var(--green) 28%,
+    #5CF7E6 43%,
+    #FFFFFF 50%,
+    #5CF7E6 57%,
+    var(--brand) 72%,
+    var(--green) 100%
+  );
+  background-size:250% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:
+    roleBeam 3.8s linear infinite,
+    roleGlow 2.8s ease-in-out infinite,
+    roleFloat 3.6s ease-in-out infinite;
+}
+@keyframes roleBeam{
+  0%{background-position:200% center}
+  100%{background-position:-50% center}
+}
+@keyframes roleGlow{
+  0%,100%{filter:drop-shadow(0 0 6px rgba(38,217,196,.25))}
+  50%{filter:drop-shadow(0 0 18px rgba(38,217,196,.72))}
+}
+@keyframes roleFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+
+.hero p{font-size:1.06rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:99px;font-weight:600;text-decoration:none;
+  border:2px solid var(--brand);transition:all .25s cubic-bezier(.16,1,.3,1);
+}
+.btn.primary{background:var(--brand);color:var(--on-brand)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 10px 20px -6px rgba(38,217,196,.55)}
+.btn.ghost{color:var(--green);background:transparent}
+.btn.ghost:hover{background:var(--soft2);transform:translateY(-3px)}
+
+.featured-grid{display:grid;gap:24px}
+.featured{
+  background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:30px;
+  box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.featured:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brand)}
+.featured .meta{color:var(--muted);font-size:.94rem;margin:6px 0 14px;font-weight:500}
+.badge{display:inline-block;background:var(--amber);color:#3A1A0F;font-weight:700;font-size:.78rem;padding:3px 12px;border-radius:99px;margin-left:8px;vertical-align:middle;font-family:var(--text)}
+
+.chain{list-style:none;margin:22px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;counter-reset:s}
+.chain li{
+  position:relative;padding:13px;background:var(--soft2);border:1px solid transparent;border-radius:18px;
+  font-size:.87rem;line-height:1.35;counter-increment:s;
+  transition:transform .25s ease,border-color .25s ease,background-color .25s ease;
+}
+.chain li:hover{transform:translateY(-4px);border-color:var(--brand);background:var(--surface)}
+.chain li::before{
+  content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:var(--brand);color:var(--on-brand);font-weight:700;font-size:.8rem;margin-bottom:7px;
+}
+.chain li strong{display:block;font-size:.94rem;margin-bottom:2px}
+.chain li span{color:var(--muted)}
+
+@keyframes lit{from{opacity:.15;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.chain.go li{animation:lit .5s cubic-bezier(.16,1,.3,1) both}
+.chain.go li:nth-child(2){animation-delay:.18s}
+.chain.go li:nth-child(3){animation-delay:.36s}
+.chain.go li:nth-child(4){animation-delay:.54s}
+.chain.go li:nth-child(5){animation-delay:.72s}
+.chain.go li:nth-child(6){animation-delay:.9s}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:12px}
+.facts div{border-left:4px solid var(--amber);padding-left:12px;border-radius:2px}
+.facts b{display:block;font-family:var(--display);font-size:1.04rem}
+.facts span{color:var(--muted);font-size:.92rem}
+
+.proj{
+  display:grid;grid-template-columns:90px 1fr;gap:8px 24px;padding:24px 26px;margin-bottom:16px;
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.proj:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brand)}
+.year{font-family:var(--display);font-weight:600;color:var(--green);font-size:1.15rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{background:var(--green-soft);color:var(--ink);font-size:.82rem;font-weight:500;padding:3px 12px;border-radius:99px;transition:transform .2s ease}
+.proj:hover .tags span{transform:translateY(-1px)}
+
+.tl{
+  display:grid;grid-template-columns:155px 1fr;gap:8px 24px;margin:0;
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;
+  box-shadow:var(--shadow);
+}
+.tl dt{font-weight:600;color:var(--green);font-size:.95rem}
+.tl dd{margin:0 0 20px;padding-left:16px;border-left:2px solid var(--line);transition:border-color .25s ease}
+.tl dd:hover{border-left-color:var(--brand)}
+.tl dd:last-child{margin-bottom:0}
+.tl dd b{font-family:var(--display);font-size:1.08rem}
+
+.skill-groups{display:grid;gap:20px}
+.skill-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 24px;
+  box-shadow:var(--shadow);transition:border-color .25s ease;
+}
+.skill-box:hover{border-color:var(--brand)}
+.skill-box h3{font-size:1.05rem;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.stack{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.stack li{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line);border-radius:99px;
+  padding:7px 16px 7px 13px;font-weight:500;font-size:.94rem;
+  transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.stack li:hover{transform:translateY(-3px) scale(1.03);border-color:var(--brand);background:var(--soft2);box-shadow:0 6px 14px -4px rgba(11,127,116,.18)}
+.stack li.plain{padding-left:16px;background:var(--green-soft);border-color:transparent}
+.stack li.plain:hover{background:var(--brand);color:var(--on-brand)}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:24px}
+.cols > div{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow)}
+.cols h3{margin-bottom:12px;color:var(--green)}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin-bottom:6px}
+
+.contact{
+  background:linear-gradient(135deg,var(--brand),#8FF0E3);color:var(--on-brand);
+  border-radius:28px;padding:34px;margin:56px 0 24px;box-shadow:var(--shadow);
+}
+.contact h2{margin-bottom:10px}
+.contact h2::after{background:var(--on-brand)}
+.contact a{color:var(--on-brand);font-weight:600;text-decoration:underline}
+.contact p{max-width:none}
+.social-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0 6px}
+.social-icon-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);color:var(--on-brand);text-decoration:none !important;
+  padding:9px 16px;border-radius:99px;font-weight:600;font-size:.94rem;
+  box-shadow:0 6px 16px -6px rgba(6,48,44,.25);transition:transform .2s ease,background-color .2s ease;
+}
+.social-icon-btn:hover{transform:translateY(-2px);background:var(--soft2)}
+
+footer{color:var(--muted);font-size:.9rem;padding:8px 0 36px;text-align:center}
+
+.themebtn{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.1rem;cursor:pointer;transition:transform .25s ease}
+.themebtn:hover{transform:rotate(25deg)}
+.langbtn{margin-left:0;background:var(--brand);color:var(--on-brand);border:0;border-radius:99px;padding:7px 18px;font:600 .92rem var(--text);cursor:pointer;transition:transform .2s ease}
+.langbtn:hover{transform:translateY(-1px)}
+html:not([lang="en"]) .l-en{display:none}
+html[lang="en"] .l-fr{display:none}
+[hidden]{display:none!important}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 24px}
+.fbtn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:99px;padding:7px 18px;font:500 .93rem var(--text);cursor:pointer;
+  transition:all .2s ease;
+}
+.fbtn:hover{border-color:var(--brand);transform:translateY(-1px)}
+.fbtn[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:transparent;font-weight:600;box-shadow:0 6px 14px -4px rgba(38,217,196,.45)}
+
+.cform{display:grid;gap:10px;margin-top:18px;max-width:560px}
+.cform input,.cform textarea{width:100%;border:0;border-radius:14px;padding:12px 15px;background:var(--surface);color:var(--ink);font:400 1rem var(--text);transition:box-shadow .2s ease}
+.cform input:focus,.cform textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(6,48,44,.25)}
+.cform textarea{min-height:110px;resize:vertical}
+.cform label{position:absolute;left:-9999px}
+.cform button{justify-self:start;border:0;border-radius:99px;padding:12px 26px;background:var(--on-brand);color:#fff;font:600 1rem var(--text);cursor:pointer;transition:transform .2s ease}
+.cform button:hover{transform:translateY(-2px)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:760px){
+  nav{border-radius:22px}
+  .proj,.tl{grid-template-columns:1fr}
+  .tl dt{margin-top:8px}
+  .tl dd{border-left:none;padding-left:0}
+  .wrap{padding:0 18px}
+  .hero{padding:28px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bg,.pulse-dot,.hero,.role,.chain.go li,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+  .role{background:none;color:var(--green);-webkit-text-fill-color:var(--green)}
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-python" viewBox="0 0 24 24"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol>
+  <symbol id="i-dart" viewBox="0 0 24 24"><path d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895zm.679.679v11.787c.002.543.021 1.024.498 1.508L10.204 23h8.533v-4.263L4.784 4.784zm12.055-.678c-.899-.896-1.809-1.78-2.74-2.643-.302-.267-.567-.468-1.07-.462-.37.014-.87.195-.87.195L6.341 4.105l10.498.001z"/></symbol>
+  <symbol id="i-flutter" viewBox="0 0 24 24"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></symbol>
+  <symbol id="i-firebase" viewBox="0 0 24 24"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></symbol>
+  <symbol id="i-c" viewBox="0 0 24 24"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></symbol>
+  <symbol id="i-cpp" viewBox="0 0 24 24"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></symbol>
+  <symbol id="i-arduino" viewBox="0 0 24 24"><path d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z"/></symbol>
+  <symbol id="i-espressif" viewBox="0 0 24 24"><path d="M12.926 19.324a7.6 7.6 0 00-2.983-6.754 7.44 7.44 0 00-3.828-1.554.697.697 0 01-.606-.731.674.674 0 01.743-.617 8.97 8.97 0 018 9.805 7.828 7.828 0 01-.298 1.542l1.989.56a11.039 11.039 0 001.714-.651 12.159 12.159 0 00.217-2.343A12.57 12.57 0 007.212 6.171a5.53 5.53 0 00-2 0 4.354 4.354 0 00-2.16 1.337 4.274 4.274 0 001.909 6.856 9.896 9.896 0 001.074.195 4.011 4.011 0 013.337 3.954 3.965 3.965 0 01-.64 2.16l1.371.88a10.182 10.182 0 002.057.342 7.52 7.52 0 00.754-2.628m.16 4.73A13.073 13.073 0 01.001 10.983 12.982 12.982 0 013.83 1.737l.743.697a12.067 12.067 0 000 17.141 12.067 12.067 0 0017.141 0l.697.697a12.97 12.97 0 01-9.336 3.726M24 10.993A10.993 10.993 0 0012.949 0c-.389 0-.766 0-1.143.057l-.252.732a18.912 18.912 0 0111.588 11.576l.731-.263c0-.366.069-.732.069-1.143m-1.269 5.165A17.53 17.53 0 007.818 1.27a11.119 11.119 0 00-2.457 1.77v1.635A13.919 13.919 0 0119.268 18.57h1.634a11.713 11.713 0 001.771-2.446M7.92 17.884a1.691 1.691 0 11-1.69-1.691 1.691 1.691 0 011.69 1.691"/></symbol>
+  <symbol id="i-st" viewBox="0 0 24 24"><path d="M 23.818 5.61 L 6.402 5.61 C 5.125 5.609 3.968 6.362 3.452 7.529 L 0.014 15.811 C -0.036 15.931 0.052 16.063 0.182 16.061 L 8.046 16.061 C 8.601 16.061 8.848 15.523 8.412 15.093 L 5.524 12.388 C 4.008 10.9 4.658 7.45 7.81 7.45 L 23.206 7.45 C 23.283 7.451 23.352 7.402 23.378 7.329 L 23.987 5.857 C 23.996 5.835 24.001 5.811 24 5.787 C 23.997 5.689 23.917 5.61 23.818 5.61 M 22.082 9.826 L 19.126 9.826 C 18.932 9.825 18.756 9.94 18.681 10.118 L 15.369 18.118 C 15.355 18.144 15.347 18.173 15.347 18.202 C 15.348 18.302 15.429 18.383 15.529 18.381 L 16.632 18.381 C 17.93 18.387 19.105 17.613 19.612 16.418 L 22.244 10.063 C 22.252 10.042 22.257 10.019 22.257 9.996 C 22.253 9.902 22.176 9.828 22.082 9.826 M 16.271 10.005 C 16.271 9.905 16.189 9.825 16.089 9.825 L 7.706 9.825 C 7.251 9.825 6.853 10.38 7.335 10.825 L 10.104 13.404 C 10.104 13.404 11.224 14.437 10.984 15.916 C 10.778 17.219 9.889 18.016 9.241 18.302 C 9.208 18.31 9.196 18.351 9.219 18.376 C 9.23 18.387 9.246 18.392 9.261 18.388 L 12.489 18.388 C 12.683 18.39 12.859 18.275 12.934 18.095 L 16.256 10.068 C 16.266 10.049 16.271 10.027 16.271 10.005"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
+  <symbol id="i-mongodb" viewBox="0 0 24 24"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></symbol>
+  <symbol id="i-figma" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol>
+  <symbol id="i-tensorflow" viewBox="0 0 24 24"><path d="M1.292 5.856L11.54 0v24l-4.095-2.378V7.603l-6.168 3.564.015-5.31zm21.43 5.311l-.014-5.31L12.46 0v24l4.095-2.378V14.87l3.092 1.788-.018-4.618-3.074-1.756V7.603l6.168 3.564z"/></symbol>
+  <symbol id="i-opencv" viewBox="0 0 24 24"><path d="M11.8992.8525C8.735.8525 6.17 3.4175 6.17 6.5817c0 2.102 1.1321 3.9398 2.8198 4.9366l1.6412-2.7849c.0411-.0699.0176-.1593-.0495-.2048-.6233-.4227-1.0328-1.137-1.0328-1.947 0-1.298 1.0524-2.3504 2.3505-2.3504 1.2981 0 2.3505 1.0524 2.3505 2.3505 0 .8098-.4095 1.5242-1.0328 1.947-.0671.0454-.0907.1348-.0495.2047l1.6414 2.785c1.6878-.9969 2.8199-2.8346 2.8199-4.9367 0-3.1642-2.5653-5.7292-5.7295-5.7292zm-6.17 10.8366C2.565 11.6891 0 14.2541 0 17.4183c0 3.1642 2.565 5.7292 5.7292 5.7292 3.1798 0 5.8074-2.6995 5.7275-5.8762H8.2313c-.0847 0-.1513.0717-.1519.1564-.0082 1.266-1.0644 2.3411-2.3502 2.3411-1.2981 0-2.3505-1.0524-2.3505-2.3505 0-1.2982 1.0524-2.3505 2.3505-2.3505.34 0 .663.0724.9547.2022.0713.0318.1566.0077.1962-.0595l1.6464-2.7935c-.8273-.4636-1.7815-.7279-2.7973-.7279zm15.4424.7614l-1.6366 2.7878c-.041.07-.0172.1594.05.2048.624.4217 1.0348 1.1354 1.0363 1.9452.0022 1.298-1.0483 2.352-2.3465 2.3542-1.298.0023-2.3523-1.0482-2.3545-2.3462-.0015-.8098.4068-1.5248 1.0294-1.9486.067-.0457.0905-.1353.0492-.2051l-1.6464-2.7818c-1.6859.9998-2.8146 2.8394-2.811 4.9415.0056 3.1641 2.575 5.7248 5.7393 5.7192 3.1641-.0054 5.7246-2.575 5.7192-5.7392-.0037-2.1022-1.139-3.938-2.8284-4.9318z"/></symbol>
+  <symbol id="i-nvidia" viewBox="0 0 24 24"><path d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4.004-1.952a6.016 6.016 0 0 0-.792.035zm0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063H8.948zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.937-6.492-5.937z"/></symbol>
+  <symbol id="i-ros" viewBox="0 0 24 24"><path d="M12 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm7.5 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm7.5 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 19a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm7.5 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm7.5 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></symbol>
+</defs></svg>
+
+<svg class="bg" aria-hidden="true"><defs><pattern id="logos" width="420" height="420" patternUnits="userSpaceOnUse"><use href="#i-python" x="30" y="30" width="44" height="44" fill="#3776AB" transform="rotate(-12 52 52)"/><use href="#i-flutter" x="160" y="70" width="44" height="44" fill="#02569B" transform="rotate(10 182 92)"/><use href="#i-espressif" x="300" y="20" width="44" height="44" fill="#E7352C" transform="rotate(-6 322 42)"/><use href="#i-firebase" x="90" y="170" width="44" height="44" fill="#F29D00" transform="rotate(8 112 192)"/><use href="#i-st" x="230" y="190" width="44" height="44" fill="#3D7DCA" transform="rotate(-10 252 212)"/><use href="#i-arduino" x="350" y="150" width="44" height="44" fill="#00979D" transform="rotate(12 372 172)"/><use href="#i-dart" x="20" y="300" width="44" height="44" fill="#0175C2" transform="rotate(6 42 322)"/><use href="#i-cpp" x="170" y="330" width="44" height="44" fill="#00599C" transform="rotate(-8 192 352)"/><use href="#i-nvidia" x="300" y="320" width="44" height="44" fill="#76B900" transform="rotate(10 322 342)"/><use href="#i-c" x="380" y="260" width="44" height="44" fill="#5F8DC4" transform="rotate(-14 402 282)"/><use href="#i-ros" x="110" y="255" width="44" height="44" fill="#22314E" transform="rotate(-5 132 277)"/><use href="#i-mongodb" x="250" y="95" width="44" height="44" fill="#47A248" transform="rotate(9 272 117)"/></pattern></defs><rect width="100%" height="100%" fill="url(#logos)"/></svg>
+
+<!-- VERSION FRANÇAISE -->
+<div class="wrap l-fr" lang="fr">
+  <nav aria-label="Navigation">
+    <a href="#projets-fr">Projets</a><a href="#parcours-fr">Parcours</a><a href="#competences-fr">Compétences</a><a href="#contact-fr">Contact</a>
+    <button type="button" class="themebtn" aria-label="Changer de thème">◐</button>
+    <button type="button" class="langbtn" data-lang="en" aria-label="Switch to English">English</button>
+  </nav>
+
+  <header class="hero">
+    <div class="status-pill"><span class="pulse-dot"></span>Disponible pour un stage PFE (Embarqué / IoT / Edge AI)</div>
+    <h1>Sabrine Ellough</h1>
+    <div class="role">Ingénieure systèmes embarqués, IoT &amp; IA embarquée</div>
+    <p>Étudiante en cycle ingénieur à l’Institut Supérieur d’Informatique d’Ariana (Al Manar), je conçois des systèmes complets : du capteur et du microcontrôleur jusqu’au déploiement d’intelligence artificielle sur cible embarquée, au cloud et à l’application mobile.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projets-fr">Explorer mes projets</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/sabrine-ellough" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-linkedin"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="btn ghost" href="https://github.com/sabrinellough" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn ghost" href="mailto:sabrine.ellough@gmail.com">Me contacter</a>
+    </div>
+  </header>
+
+  <section id="projets-fr">
+    <h2>Projets</h2>
+    <div class="filters" role="group" aria-label="Filtrer les projets">
+      <button type="button" class="fbtn" data-f="all" aria-pressed="true">Tous</button>
+      <button type="button" class="fbtn" data-f="embedded" aria-pressed="false">Embarqué</button>
+      <button type="button" class="fbtn" data-f="iot" aria-pressed="false">IoT</button>
+      <button type="button" class="fbtn" data-f="ai" aria-pressed="false">IA &amp; Robotique</button>
+      <button type="button" class="fbtn" data-f="mobile" aria-pressed="false">Mobile</button>
+      <button type="button" class="fbtn" data-f="fpga" aria-pressed="false">FPGA</button>
+    </div>
+
+    <div class="featured-grid">
+      <article class="featured reveal" data-cat="embedded ai">
+        <h3>Robot autonome de livraison en intérieur sur Jetson Nano <span class="badge">En cours</span></h3>
+        <div class="meta">2026 · Jetson Nano, ROS 2, Gazebo, YOLO Nano, TensorRT, DRL (PPO), A*, DWA</div>
+        <p>Conception et déploiement embarqué d’un robot mobile autonome (base TurtleBot3 avec caméra RGB-D et Lidar 2D) capable de naviguer dans les couloirs d’un bâtiment (hôpital, hôtel, campus) pour livrer un objet d’un point A à un point B tout en évitant les piétons et en gérant l’état des portes.</p>
+        <ol class="chain" aria-label="Architecture du robot de livraison">
+          <li><strong>Perception RGB-D</strong><span>YOLO Nano + suivi SORT/ByteTrack</span></li>
+          <li><strong>Planification A*</strong><span>Chemin global sur carte d’occupation</span></li>
+          <li><strong>Politique DRL (PPO)</strong><span>Évitement local dynamique (&lt; 10 ms)</span></li>
+          <li><strong>Filet DWA</strong><span>Sécurité anti-collision rapprochée</span></li>
+          <li><strong>Optimisation GPU</strong><span>Export ONNX &amp; TensorRT FP16/INT8</span></li>
+          <li><strong>Middleware ROS 2</strong><span>Simulation Gazebo &amp; portage Jetson</span></li>
+        </ol>
+        <div class="facts">
+          <div><b>Validation progressive (4 niveaux)</b><span>Couloir vide, obstacles statiques, piétons mobiles et franchissement de portes ouvertes/fermées.</span></div>
+          <div><b>Contraintes Jetson Nano (4 Go)</b><span>Inférence vision ≥ 15 FPS, boucle de contrôle à 10 Hz et suivi thermique.</span></div>
+          <div><b>Objectifs de performance</b><span>mAP@0.5 ≥ 0,80 (personnes) / ≥ 0,75 (portes), taux de livraison ≥ 90 %, collisions &lt; 2 %.</span></div>
+        </div>
+      </article>
+
+      <article class="featured reveal" data-cat="embedded iot mobile">
+        <h3>Bike Tracker sur STM32L4 <span class="badge">En cours</span></h3>
+        <div class="meta">2026 · FreeRTOS, GPS NEO-6M, Flash QSPI, BLE, Flutter, Firebase</div>
+        <p>Traceur de trajets de vélo à très basse consommation. La carte acquiert les trames GPS, mémorise chaque point en mémoire flash externe, puis les synchronise via Bluetooth Low Energy avec une application mobile affichant l’itinéraire et l’historique.</p>
+        <ol class="chain" aria-label="Chaîne de traitement du Bike Tracker">
+          <li><strong>GPS NEO-6M</strong><span>UART, analyse des trames NMEA</span></li>
+          <li><strong>STM32L4 + FreeRTOS</strong><span>4 tâches, sémaphores et files</span></li>
+          <li><strong>Flash QSPI</strong><span>File FIFO persistante</span></li>
+          <li><strong>Bluetooth BLE</strong><span>Commandes COUNT, H, ACK</span></li>
+          <li><strong>Appli Flutter</strong><span>Trajet, historique, reset</span></li>
+          <li><strong>Firebase</strong><span>Synchronisation Firestore</span></li>
+        </ol>
+        <div class="facts">
+          <div><b>900 points conservés</b><span>Les données survivent à un RESET matériel de la carte.</span></div>
+          <div><b>Machine d’états PRÊT / VEILLE / STOP</b><span>Mode basse consommation Stop 2, réveil par bouton ou mouvement.</span></div>
+          <div><b>Suppression après acquittement</b><span>Les points confirmés (ACK) sont effacés selon une logique FIFO stricte.</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div style="margin-top:28px">
+      <div class="proj reveal" data-cat="iot embedded mobile">
+        <div class="year">2026</div>
+        <div>
+          <h3>Surveillance de la turbidité de l’eau des piscines</h3>
+          <p>Réalisé lors de mon stage chez AQUATEC et de mon projet PFA. Un capteur SEN0189 mesure la qualité de l’eau, un ESP8266 convertit la tension en NTU et transmet les mesures en Wi-Fi vers Firebase Realtime Database, visualisées en temps réel sur l’application Flutter « Turbidity_app ».</p>
+          <p>Côté ESP32, migration vers l’API ADC d’ESP-IDF 5.x, calibration précise et simulation du capteur sous Proteus et Wokwi avec modélisation d’une puce personnalisée.</p>
+          <div class="tags"><span>ESP8266</span><span>ESP32</span><span>ESP-IDF</span><span>Firebase</span><span>Flutter</span><span>Wokwi</span><span>Proteus</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal" data-cat="ai embedded">
+        <div class="year">2026</div>
+        <div>
+          <h3>Robot guide intelligent pour résidence</h3>
+          <p>Robot mobile autonome guidant un visiteur de l’accueil d’une résidence jusqu’au logement de destination, piloté par Raspberry Pi 5, caméra et vision par ordinateur.</p>
+          <div class="tags"><span>Raspberry Pi 5</span><span>Caméra</span><span>Vision IA</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal" data-cat="ai embedded">
+        <div class="year">2026</div>
+        <div>
+          <h3>Détecteur d’objets intelligent avec alarme</h3>
+          <p>Système de détection d’objets embarqué sur carte ESP32-CAM couplé à un déclenchement d’alarme temps réel.</p>
+          <div class="tags"><span>ESP32-CAM</span><span>Edge AI</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal" data-cat="fpga">
+        <div class="year">2026</div>
+        <div>
+          <h3>Processeur RISC et gestion de parking sur FPGA</h3>
+          <p>Conception et simulation d’un processeur RISC 16 bits en VHDL sous Vivado, suivie du déploiement d’un système automatisé de gestion de parking sur carte FPGA Basys3.</p>
+          <div class="tags"><span>VHDL</span><span>Vivado</span><span>FPGA Basys3</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal" data-cat="iot mobile">
+        <div class="year">2024</div>
+        <div>
+          <h3>Maison intelligente (Smart Home)</h3>
+          <p>Habitat connecté piloté à distance via une application mobile Flutter et Blynk autour d’un microcontrôleur ESP32.</p>
+          <div class="tags"><span>ESP32</span><span>Flutter</span><span>Blynk</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours-fr" class="reveal">
+    <h2>Parcours</h2>
+    <dl class="tl">
+      <dt>06/2026 – 07/2026</dt>
+      <dd><b>Stage d’été, AQUATEC</b><br>Développement de l’application mobile « Turbidity_app » (Flutter-Dart, Firebase) pour la surveillance continue de la turbidité de l’eau des piscines.</dd>
+      <dt>07/2025 – 08/2025</dt>
+      <dd><b>Stage d’été, Société Générale du Commerce en Gros</b><br>Développement de l’application mobile « Mobi-facture » (Flutter-Dart, Cloud-Facture) pour le suivi en temps réel de la gestion de stock.</dd>
+      <dt>02/2023 – 06/2023</dt>
+      <dd><b>Stage de fin de licence, Bako Motors</b><br>Développement de l’application « MyBako » (Flutter-Dart, SQLite) pour le suivi de l’état d’un véhicule en temps réel avec système matériel de géolocalisation.</dd>
+      <dt>07/2022 – 09/2022</dt>
+      <dd><b>Stage de perfectionnement, Bee Cooders</b><br>Développement de l’application « Infinity_Travel » pour une agence de voyage (Flutter-Dart, Firebase).</dd>
+      <dt>2023 – aujourd’hui</dt>
+      <dd><b>Cycle ingénieur en technologie de l’informatique</b><br>Spécialité Systèmes Embarqués et Objets Connectés, Institut Supérieur d’Informatique (ISI), Tunis (Al Manar).</dd>
+      <dt>2021 – 2023</dt>
+      <dd><b>Licence en technologie de l’informatique</b><br>Systèmes Embarqués et Mobiles, Institut Supérieur des Études Technologiques, Kairouan.</dd>
+    </dl>
+  </section>
+
+  <section id="competences-fr" class="reveal">
+    <h2>Compétences</h2>
+    <div class="skill-groups">
+      <div class="skill-box">
+        <h3>Systèmes embarqués, Robotique &amp; Matériel</h3>
+        <ul class="stack">
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#5F8DC4" aria-hidden="true"><use href="#i-c"/></svg>C embarqué</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#00599C" aria-hidden="true"><use href="#i-cpp"/></svg>C++</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#3D7DCA" aria-hidden="true"><use href="#i-st"/></svg>STM32 / STM32CubeIDE</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#E7352C" aria-hidden="true"><use href="#i-espressif"/></svg>ESP32 / ESP8266 / ESP-IDF</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#76B900" aria-hidden="true"><use href="#i-nvidia"/></svg>NVIDIA Jetson Nano</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#0B7F74" aria-hidden="true"><use href="#i-ros"/></svg>ROS 2 &amp; Gazebo</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#00979D" aria-hidden="true"><use href="#i-arduino"/></svg>Arduino</li>
+          <li class="plain">FreeRTOS</li>
+          <li class="plain">Raspberry Pi</li>
+          <li class="plain">VHDL / Vivado</li>
+          <li class="plain">FPGA Basys3</li>
+          <li class="plain">Proteus &amp; Wokwi</li>
+        </ul>
+      </div>
+
+      <div class="skill-box">
+        <h3>Intelligence Artificielle, Vision &amp; Data</h3>
+        <ul class="stack">
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#3776AB" aria-hidden="true"><use href="#i-python"/></svg>Python</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#FF6F00" aria-hidden="true"><use href="#i-tensorflow"/></svg>TensorFlow / Keras</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#5C3EE8" aria-hidden="true"><use href="#i-opencv"/></svg>OpenCV</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#76B900" aria-hidden="true"><use href="#i-nvidia"/></svg>TensorRT / ONNX</li>
+          <li class="plain">YOLO (Détection temps réel)</li>
+          <li class="plain">DRL (PPO) &amp; Navigation hybride</li>
+          <li class="plain">Scikit-learn</li>
+          <li class="plain">MATLAB</li>
+        </ul>
+      </div>
+
+      <div class="skill-box">
+        <h3>Développement Mobile, Cloud, Bases de données &amp; GitHub</h3>
+        <ul class="stack">
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#02569B" aria-hidden="true"><use href="#i-flutter"/></svg>Flutter</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#0175C2" aria-hidden="true"><use href="#i-dart"/></svg>Dart</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#3DDC84" aria-hidden="true"><use href="#i-android"/></svg>Java / Android</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#F29D00" aria-hidden="true"><use href="#i-firebase"/></svg>Firebase</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#47A248" aria-hidden="true"><use href="#i-mongodb"/></svg>MongoDB</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#F24E1E" aria-hidden="true"><use href="#i-figma"/></svg>Figma</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>Git &amp; GitHub</li>
+          <li class="plain">Branches, Commits &amp; Pull Requests</li>
+          <li class="plain">Gestion de dépôts, Issues &amp; Releases</li>
+          <li class="plain">GitHub Actions (CI/CD)</li>
+          <li class="plain">SQLite</li>
+          <li class="plain">SQL / Oracle / phpMyAdmin</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Certifications</h3>
+        <ul>
+          <li>Intelligence artificielle et fondamentaux du machine learning (CDOSS), 2025</li>
+          <li>Python pour la data science (CDOSS), 2025</li>
+          <li>Introduction à l’IoT, 2023</li>
+          <li>Flutter, développement mobile, 2021</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Langues</h3>
+        <ul>
+          <li>Arabe (langue maternelle)</li>
+          <li>Français (avancé)</li>
+          <li>Anglais (avancé)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-fr" class="contact reveal">
+    <h2>Travaillons ensemble</h2>
+    <p>Je recherche un stage de fin d’études (PFE) en programmation embarquée, IoT ou IA embarquée. Écrivez-moi, je réponds avec plaisir.</p>
+    <p><a href="mailto:sabrine.ellough@gmail.com">sabrine.ellough@gmail.com</a> · <a href="tel:+21696949612">+216 96 949 612</a> · <a href="https://www.linkedin.com/in/sabrine-ellough" target="_blank" rel="noopener">www.linkedin.com/in/sabrine-ellough</a> · Ariana, Tunis</p>
+    <div class="social-links">
+      <a class="social-icon-btn" href="https://www.linkedin.com/in/sabrine-ellough" target="_blank" rel="noopener" aria-label="LinkedIn de Sabrine Ellough">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#0A66C2" aria-hidden="true"><use href="#i-linkedin"/></svg>
+        <span>linkedin.com/in/sabrine-ellough</span>
+      </a>
+      <a class="social-icon-btn" href="https://github.com/sabrinellough" target="_blank" rel="noopener" aria-label="GitHub de Sabrine Ellough">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
+        <span>github.com/sabrinellough</span>
+      </a>
+    </div>
+    <form class="cform">
+      <label for="n-fr">Votre nom</label><input id="n-fr" name="nom" placeholder="Votre nom" required autocomplete="name">
+      <label for="m-fr">Votre e-mail</label><input id="m-fr" name="mail" type="email" placeholder="Votre e-mail" required autocomplete="email">
+      <label for="t-fr">Votre message</label><textarea id="t-fr" name="msg" placeholder="Votre message" required></textarea>
+      <button type="submit">Envoyer par e-mail</button>
+    </form>
+  </section>
+  <footer>© 2026 Sabrine Ellough</footer>
+</div>
+
+<!-- ENGLISH VERSION -->
+<div class="wrap l-en" lang="en">
+  <nav aria-label="Navigation">
+    <a href="#projets-en">Projects</a><a href="#parcours-en">Background</a><a href="#competences-en">Skills</a><a href="#contact-en">Contact</a>
+    <button type="button" class="themebtn" aria-label="Toggle theme">◐</button>
+    <button type="button" class="langbtn" data-lang="fr" aria-label="Passer en français">Français</button>
+  </nav>
+
+  <header class="hero">
+    <div class="status-pill"><span class="pulse-dot"></span>Available for a Final-Year Internship (PFE · Embedded / IoT / Edge AI)</div>
+    <h1>Sabrine Ellough</h1>
+    <div class="role">Embedded Systems, IoT &amp; Edge AI Engineer</div>
+    <p>Engineering student at the Higher Institute of Computer Science of Ariana (Al Manar). I design end-to-end systems: from sensors and microcontrollers to edge AI deployment, cloud backends, and mobile applications.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projets-en">Explore my projects</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/sabrine-ellough" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-linkedin"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="btn ghost" href="https://github.com/sabrinellough" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn ghost" href="mailto:sabrine.ellough@gmail.com">Email me</a>
+    </div>
+  </header>
+
+  <section id="projets-en">
+    <h2>Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="fbtn" data-f="all" aria-pressed="true">All</button>
+      <button type="button" class="fbtn" data-f="embedded" aria-pressed="false">Embedded</button>
+      <button type="button" class="fbtn" data-f="iot" aria-pressed="false">IoT</button>
+      <button type="button" class="fbtn" data-f="ai" aria-pressed="false">AI &amp; Robotics</button>
+      <button type="button" class="fbtn" data-f="mobile" aria-pressed="false">Mobile</button>
+      <button type="button" class="fbtn" data-f="fpga" aria-pressed="false">FPGA</button>
+    </div>
+
+    <div class="featured-grid">
+      <article class="featured reveal" data-cat="embedded ai">
+        <h3>Autonomous Indoor Delivery Robot on Jetson Nano <span class="badge">In progress</span></h3>
+        <div class="meta">2026 · Jetson Nano, ROS 2, Gazebo, YOLO Nano, TensorRT, DRL (PPO), A*, DWA</div>
+        <p>Design and embedded deployment of an autonomous mobile robot (TurtleBot3 base with RGB-D camera and 2D Lidar) navigating indoor corridors (hospitals, hotels, campuses) to deliver items from point A to point B while avoiding pedestrians and handling open/closed doors.</p>
+        <ol class="chain" aria-label="Delivery robot architecture">
+          <li><strong>RGB-D Vision</strong><span>YOLO Nano + SORT/ByteTrack</span></li>
+          <li><strong>A* Planner</strong><span>Global path on occupancy map</span></li>
+          <li><strong>DRL Policy (PPO)</strong><span>Dynamic local avoidance (&lt; 10 ms)</span></li>
+          <li><strong>DWA Safety</strong><span>Close-range collision fallback</span></li>
+          <li><strong>GPU Optimization</strong><span>ONNX &amp; TensorRT FP16/INT8 export</span></li>
+          <li><strong>ROS 2 Middleware</strong><span>Gazebo simulation &amp; Jetson port</span></li>
+        </ol>
+        <div class="facts">
+          <div><b>4-Stage Curriculum</b><span>Empty corridor, static obstacles, moving pedestrians, and open/closed door handling.</span></div>
+          <div><b>Jetson Nano Constraints (4 GB)</b><span>Vision inference ≥ 15 FPS, 10 Hz control loop, and thermal monitoring.</span></div>
+          <div><b>Target Metrics</b><span>mAP@0.5 ≥ 0.80 (people) / ≥ 0.75 (doors), ≥ 90% delivery rate, &lt; 2% collisions.</span></div>
+        </div>
+      </article>
+
+      <article class="featured reveal" data-cat="embedded iot mobile">
+        <h3>Bike Tracker on STM32L4 <span class="badge">In progress</span></h3>
+        <div class="meta">2026 · FreeRTOS, NEO-6M GPS, QSPI Flash, BLE, Flutter, Firebase</div>
+        <p>Low-power bike trip tracker. The board parses GPS frames, logs each coordinate in external flash memory, and synchronizes over Bluetooth Low Energy with a mobile app displaying routes and trip history.</p>
+        <ol class="chain" aria-label="Bike Tracker processing chain">
+          <li><strong>NEO-6M GPS</strong><span>UART, NMEA frames parsed</span></li>
+          <li><strong>STM32L4 + FreeRTOS</strong><span>4 tasks, semaphores and queues</span></li>
+          <li><strong>QSPI Flash</strong><span>Persistent FIFO queue</span></li>
+          <li><strong>Bluetooth BLE</strong><span>COUNT, H, ACK commands</span></li>
+          <li><strong>Flutter App</strong><span>Route, history, reset</span></li>
+          <li><strong>Firebase</strong><span>Firestore synchronization</span></li>
+        </ol>
+        <div class="facts">
+          <div><b>900 points retained</b><span>Data persists across hardware board RESETs.</span></div>
+          <div><b>READY / SLEEP / STOP FSM</b><span>Stop 2 low-power mode, button and motion wake-up.</span></div>
+          <div><b>Ack-based deletion</b><span>Acknowledged (ACK) points are erased following strict FIFO logic.</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div style="margin-top:28px">
+      <div class="proj reveal" data-cat="iot embedded mobile">
+        <div class="year">2026</div>
+        <div>
+          <h3>Swimming pool water turbidity monitoring</h3>
+          <p>Built during my internship at AQUATEC and PFA project. A SEN0189 sensor measures water quality, an ESP8266 converts voltage to NTU and streams data over Wi-Fi to Firebase Realtime Database, displayed live on my Flutter app "Turbidity_app".</p>
+          <p>On ESP32, migrated firmware to the ESP-IDF 5.x ADC API, refined calibration, and simulated the sensor in Proteus and Wokwi using a custom chip model.</p>
+          <div class="tags"><span>ESP8266</span><span>ESP32</span><span>ESP-IDF</span><span>Firebase</span><span>Flutter</span><span>Wokwi</span><span>Proteus</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal" data-cat="ai embedded">
+        <div class="year">2026</div>
+        <div>
+          <h3>Smart residential guide robot</h3>
+          <p>Autonomous mobile robot guiding visitors from a residential complex reception to the destination house using a Raspberry Pi 5, camera module, and computer vision.</p>
+          <div class="tags"><span>Raspberry Pi 5</span><span>Camera</span><span>Computer Vision</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal" data-cat="ai embedded">
+        <div class="year">2026</div>
+        <div>
+          <h3>Smart object detector with alarm</h3>
+          <p>Embedded object recognition system on an ESP32-CAM board triggering a real-time alarm.</p>
+          <div class="tags"><span>ESP32-CAM</span><span>Edge AI</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal" data-cat="fpga">
+        <div class="year">2026</div>
+        <div>
+          <h3>RISC processor and parking management on FPGA</h3>
+          <p>Design and simulation of a 16-bit RISC processor in VHDL with Vivado, followed by a parking management system deployed on the Basys3 FPGA board.</p>
+          <div class="tags"><span>VHDL</span><span>Vivado</span><span>FPGA Basys3</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal" data-cat="iot mobile">
+        <div class="year">2024</div>
+        <div>
+          <h3>Smart home</h3>
+          <p>Connected home remotely controlled through a Flutter and Blynk mobile app around an ESP32 microcontroller.</p>
+          <div class="tags"><span>ESP32</span><span>Flutter</span><span>Blynk</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours-en" class="reveal">
+    <h2>Background</h2>
+    <dl class="tl">
+      <dt>06/2026 – 07/2026</dt>
+      <dd><b>Summer internship, AQUATEC</b><br>"Turbidity_app" mobile application (Flutter-Dart, Firebase) for continuous monitoring of swimming pool water turbidity.</dd>
+      <dt>07/2025 – 08/2025</dt>
+      <dd><b>Summer internship, Société Générale du Commerce en Gros</b><br>"Mobi-facture" mobile application (Flutter-Dart, Cloud-Facture) to track stock management in real time.</dd>
+      <dt>02/2023 – 06/2023</dt>
+      <dd><b>Bachelor's final-year project internship, Bako Motors</b><br>"MyBako" application (Flutter-Dart, SQLite) to track a vehicle's status in real time, with a geolocation hardware system.</dd>
+      <dt>07/2022 – 09/2022</dt>
+      <dd><b>Professional development internship, Bee Cooders</b><br>"Infinity_Travel" application for a travel agency (Flutter-Dart, Firebase).</dd>
+      <dt>2023 – present</dt>
+      <dd><b>Engineering cycle in information technology</b><br>Embedded Systems and Connected Objects, Higher Institute of Computer Science (ISI), Tunis (Al Manar).</dd>
+      <dt>2021 – 2023</dt>
+      <dd><b>Bachelor's degree in information technology</b><br>Embedded and Mobile Systems, Higher Institute of Technological Studies, Kairouan.</dd>
+    </dl>
+  </section>
+
+  <section id="competences-en" class="reveal">
+    <h2>Skills</h2>
+    <div class="skill-groups">
+      <div class="skill-box">
+        <h3>Embedded Systems, Robotics &amp; Hardware</h3>
+        <ul class="stack">
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#5F8DC4" aria-hidden="true"><use href="#i-c"/></svg>Embedded C</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#00599C" aria-hidden="true"><use href="#i-cpp"/></svg>C++</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#3D7DCA" aria-hidden="true"><use href="#i-st"/></svg>STM32 / STM32CubeIDE</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#E7352C" aria-hidden="true"><use href="#i-espressif"/></svg>ESP32 / ESP8266 / ESP-IDF</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#76B900" aria-hidden="true"><use href="#i-nvidia"/></svg>NVIDIA Jetson Nano</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#0B7F74" aria-hidden="true"><use href="#i-ros"/></svg>ROS 2 &amp; Gazebo</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#00979D" aria-hidden="true"><use href="#i-arduino"/></svg>Arduino</li>
+          <li class="plain">FreeRTOS</li>
+          <li class="plain">Raspberry Pi</li>
+          <li class="plain">VHDL / Vivado</li>
+          <li class="plain">FPGA Basys3</li>
+          <li class="plain">Proteus &amp; Wokwi</li>
+        </ul>
+      </div>
+
+      <div class="skill-box">
+        <h3>Artificial Intelligence, Vision &amp; Data</h3>
+        <ul class="stack">
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#3776AB" aria-hidden="true"><use href="#i-python"/></svg>Python</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#FF6F00" aria-hidden="true"><use href="#i-tensorflow"/></svg>TensorFlow / Keras</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#5C3EE8" aria-hidden="true"><use href="#i-opencv"/></svg>OpenCV</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#76B900" aria-hidden="true"><use href="#i-nvidia"/></svg>TensorRT / ONNX</li>
+          <li class="plain">YOLO (Real-time Detection)</li>
+          <li class="plain">DRL (PPO) &amp; Hybrid Navigation</li>
+          <li class="plain">Scikit-learn</li>
+          <li class="plain">MATLAB</li>
+        </ul>
+      </div>
+
+      <div class="skill-box">
+        <h3>Mobile Development, Cloud, Databases &amp; GitHub</h3>
+        <ul class="stack">
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#02569B" aria-hidden="true"><use href="#i-flutter"/></svg>Flutter</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#0175C2" aria-hidden="true"><use href="#i-dart"/></svg>Dart</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#3DDC84" aria-hidden="true"><use href="#i-android"/></svg>Java / Android</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#F29D00" aria-hidden="true"><use href="#i-firebase"/></svg>Firebase</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#47A248" aria-hidden="true"><use href="#i-mongodb"/></svg>MongoDB</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="#F24E1E" aria-hidden="true"><use href="#i-figma"/></svg>Figma</li>
+          <li><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>Git &amp; GitHub</li>
+          <li class="plain">Branches, Commits &amp; Pull Requests</li>
+          <li class="plain">Repository Management, Issues &amp; Releases</li>
+          <li class="plain">GitHub Actions (CI/CD)</li>
+          <li class="plain">SQLite</li>
+          <li class="plain">SQL / Oracle / phpMyAdmin</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Certifications</h3>
+        <ul>
+          <li>Artificial intelligence and machine learning fundamentals (CDOSS), 2025</li>
+          <li>Python for data science (CDOSS), 2025</li>
+          <li>Introduction to IoT, 2023</li>
+          <li>Flutter, mobile development, 2021</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Languages</h3>
+        <ul>
+          <li>Arabic (native)</li>
+          <li>French (advanced)</li>
+          <li>English (advanced)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-en" class="contact reveal">
+    <h2>Let's work together</h2>
+    <p>I am looking for an end-of-studies internship (PFE) in embedded programming, IoT, or edge AI. Write to me, I will gladly reply.</p>
+    <p><a href="mailto:sabrine.ellough@gmail.com">sabrine.ellough@gmail.com</a> · <a href="tel:+21696949612">+216 96 949 612</a> · <a href="https://www.linkedin.com/in/sabrine-ellough" target="_blank" rel="noopener">www.linkedin.com/in/sabrine-ellough</a> · Ariana, Tunis</p>
+    <div class="social-links">
+      <a class="social-icon-btn" href="https://www.linkedin.com/in/sabrine-ellough" target="_blank" rel="noopener" aria-label="Sabrine Ellough LinkedIn profile">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#0A66C2" aria-hidden="true"><use href="#i-linkedin"/></svg>
+        <span>linkedin.com/in/sabrine-ellough</span>
+      </a>
+      <a class="social-icon-btn" href="https://github.com/sabrinellough" target="_blank" rel="noopener" aria-label="Sabrine Ellough GitHub profile">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
+        <span>github.com/sabrinellough</span>
+      </a>
+    </div>
+    <form class="cform">
+      <label for="n-en">Your name</label><input id="n-en" name="nom" placeholder="Your name" required autocomplete="name">
+      <label for="m-en">Your email</label><input id="m-en" name="mail" type="email" placeholder="Your email" required autocomplete="email">
+      <label for="t-en">Your message</label><textarea id="t-en" name="msg" placeholder="Your message" required></textarea>
+      <button type="submit">Send by email</button>
+    </form>
+  </section>
+  <footer>© 2026 Sabrine Ellough</footer>
+</div>
+
+<script>
+(function(){
+  var T={fr:"Sabrine_Ellough_Portfolio-v3 – Ingénieure systèmes embarqués et IoT",en:"Sabrine_Ellough_Portfolio-v3 – Embedded Systems and IoT Engineer"};
+  function set(l){document.documentElement.lang=l;document.title=T[l];try{localStorage.setItem("lang",l)}catch(e){}}
+  var l=null;try{l=localStorage.getItem("lang")}catch(e){}
+  if(l!=="fr"&&l!=="en")l=(navigator.language||"fr").slice(0,2)==="fr"?"fr":"en";
+  set(l);
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".langbtn");
+    if(b){set(b.getAttribute("data-lang"));window.scrollTo(0,0);triggerReveals();}
+  });
+})();
+</script>
+<script>
+(function(){
+  var d=document;
+  d.addEventListener("click",function(e){
+    var f=e.target.closest(".fbtn");
+    if(f){
+      var v=f.getAttribute("data-f");
+      d.querySelectorAll(".fbtn").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-f")===v)});
+      d.querySelectorAll("[data-cat]").forEach(function(p){
+        var show=v==="all"||p.getAttribute("data-cat").split(" ").indexOf(v)>-1;
+        p.hidden=!show;
+        if(show)p.classList.add("in");
+      });
+    }
+    if(e.target.closest(".themebtn")){
+      var r=d.documentElement,cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";
+      r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(x){}
+    }
+  });
+  try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.documentElement.setAttribute("data-theme",t)}catch(x){}
+
+  d.querySelectorAll(".cform").forEach(function(fm){
+    fm.addEventListener("submit",function(e){
+      e.preventDefault();
+      var fr=fm.closest("[lang]").lang==="fr",g=function(n){return fm.elements[n].value.trim()};
+      var s=fr?"Contact depuis votre portfolio":"Contact from your portfolio";
+      var body=g("msg")+"\n\n"+g("nom")+" ("+g("mail")+")";
+      var mailto="mailto:sabrine.ellough@gmail.com?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(body);
+      var status=fm.querySelector(".cstatus");
+      if(!status){
+        status=d.createElement("div");
+        status.className="cstatus";
+        status.style.cssText="margin-top:8px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,0.92);color:#06302C;font-size:.94rem;line-height:1.45";
+        fm.appendChild(status);
+      }
+      var gmailUrl="https://mail.google.com/mail/?view=cm&fs=1&to=sabrine.ellough@gmail.com&su="+encodeURIComponent(s)+"&body="+encodeURIComponent(body);
+      status.innerHTML=fr
+        ?'<strong>Ouverture de votre messagerie…</strong> Si rien ne s’ouvre (aperçu bloqué ou pas de client mail installé), <a href="'+gmailUrl+'" target="_blank" rel="noopener">ouvrir directement dans Gmail</a> ou <button type="button" class="copy-mail-btn" style="border:0;background:#06302C;color:#fff;padding:4px 12px;border-radius:99px;cursor:pointer;font-size:.86rem;margin-left:4px">copier le message</button>.'
+        :'<strong>Opening your email app…</strong> If nothing opens (sandboxed preview or no mail app configured), <a href="'+gmailUrl+'" target="_blank" rel="noopener">open directly in Gmail</a> or <button type="button" class="copy-mail-btn" style="border:0;background:#06302C;color:#fff;padding:4px 12px;border-radius:99px;cursor:pointer;font-size:.86rem;margin-left:4px">copy message</button>.';
+      var cpBtn=status.querySelector(".copy-mail-btn");
+      if(cpBtn){
+        cpBtn.addEventListener("click",function(){
+          var full="To: sabrine.ellough@gmail.com\nSubject: "+s+"\n\n"+body;
+          if(navigator.clipboard){navigator.clipboard.writeText(full);}
+          cpBtn.textContent=fr?"Copié ✓":"Copied ✓";
+        });
+      }
+      var a=d.createElement("a");
+      a.href=mailto;
+      a.target="_top";
+      d.body.appendChild(a);
+      a.click();
+      d.body.removeChild(a);
+    });
+  });
+
+  var bar=d.getElementById("scrollProgress");
+  function onScroll(){
+    var h=d.documentElement.scrollHeight-innerHeight;
+    if(bar&&h>0)bar.style.width=Math.min(100,Math.max(0,(scrollY/h)*100))+"%";
+    d.querySelectorAll(".wrap").forEach(function(w){
+      if(w.offsetParent===null)return;
+      var cur=null;
+      w.querySelectorAll("section[id]").forEach(function(s){if(s.getBoundingClientRect().top<160)cur=s.id});
+      w.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)});
+    });
+  }
+  addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
+
+  window.triggerReveals=function(){
+    if(!("IntersectionObserver" in window)){
+      d.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});
+      return;
+    }
+    var ioRev=new IntersectionObserver(function(es){
+      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");ioRev.unobserve(x.target)}});
+    },{threshold:.12});
+    d.querySelectorAll(".reveal").forEach(function(el){ioRev.observe(el)});
+
+    var ioChain=new IntersectionObserver(function(es){
+      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("go");ioChain.unobserve(x.target)}});
+    },{threshold:.3});
+    d.querySelectorAll(".chain").forEach(function(c){ioChain.observe(c)});
+  };
+  triggerReveals();
+})();
+</script>
+</body>
+</html>
