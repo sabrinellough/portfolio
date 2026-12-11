@@ -281,6 +281,44 @@ html[lang="en"] .l-fr{display:none}
   .bg,.pulse-dot,.hero,.role,.chain.go li,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
   .role{background:none;color:var(--green);-webkit-text-fill-color:var(--green)}
 }
+
+.featured[data-video], .proj[data-video] { cursor: pointer; position: relative; }
+.demo-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--soft2); color: var(--green); border: 1px solid var(--brand);
+  font-size: .82rem; font-weight: 600; padding: 4px 12px; border-radius: 99px;
+  margin-left: 8px; vertical-align: middle; font-family: var(--text);
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.featured[data-video]:hover .demo-pill, .proj[data-video]:hover .demo-pill {
+  background: var(--brand); color: var(--on-brand);
+}
+.vmodal {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(6, 48, 44, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.vmodal[hidden] { display: none !important; }
+.vmodal-box {
+  width: 100%; max-width: 860px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 24px; padding: 20px 22px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.vmodal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+}
+.vmodal-head h3 { font-size: 1.2rem; margin: 0; }
+.vmodal-close {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font-size: 1.2rem; line-height: 1; cursor: pointer;
+}
+.vmodal-close:hover { background: var(--brand); color: var(--on-brand); border-color: transparent; }
+.vmodal-player {
+  width: 100%; max-height: 70vh; border-radius: 16px; background: #000; display: block;
+}
+.vmodal-hint {
+  margin: 10px 0 0; font-size: .86rem; color: var(--muted); max-width: none;
+}
 </style>
 </head>
 <body>
@@ -367,8 +405,8 @@ html[lang="en"] .l-fr{display:none}
         </div>
       </article>
 
-      <article class="featured reveal" data-cat="embedded iot mobile">
-        <h3>Bike Tracker sur STM32L4 <span class="badge done">Terminé</span></h3>
+      <article class="featured reveal" data-cat="embedded iot mobile" data-video="videos/demo_bike_tracker.mp4" data-title="Démo vidéo — Bike Tracker sur STM32L4" role="button" tabindex="0" aria-label="Voir la vidéo démo du projet Bike Tracker">
+        <h3>Bike Tracker sur STM32L4 <span class="badge done">Terminé</span><span class="demo-pill">▶ Voir la démo</span></h3>
         <div class="meta">2026 · STM32L475 (B-L475E-IOT01A2), FreeRTOS (CMSIS-RTOS v2), GPS NEO-6M, Flash QSPI, BLE (BlueNRG-MS), LSM6DSL, Flutter, SQLite, Firebase</div>
         <p>Traceur de vélo autonome reposant sur le principe « stocker puis transmettre ». La carte B-L475E-IOT01A2 lit le GPS u-blox NEO-6M (DMA circulaire sur UART4), stocke chaque point validé (HDOP ≤ 10, cadence ≥ 900 ms) dans une file FIFO circulaire persistante en flash QSPI (MX25R6435F, enregistrements de 32 octets avec CRC-16), puis transmet les données en BLE (service Nordic UART) vers une application Flutter qui les sauvegarde localement dans SQLite avant de les synchroniser vers Firebase Realtime Database dès qu’une connexion Wi-Fi est disponible.</p>
         <ol class="chain" aria-label="Chaîne de traitement du Bike Tracker">
@@ -388,10 +426,10 @@ html[lang="en"] .l-fr{display:none}
     </div>
 
     <div style="margin-top:28px">
-      <div class="proj reveal" data-cat="iot embedded mobile">
+      <div class="proj reveal" data-cat="iot embedded mobile" data-video="videos/demo_turbidity_pfa.mp4" data-title="Démo vidéo — Surveillance de la turbidité (Projet PFA / AQUATEC)" role="button" tabindex="0" aria-label="Voir la vidéo démo du projet PFA turbidité">
         <div class="year">2026</div>
         <div>
-          <h3>Surveillance de la turbidité de l’eau des piscines</h3>
+          <h3>Surveillance de la turbidité de l’eau des piscines <span class="demo-pill">▶ Voir la démo</span></h3>
           <p>Réalisé lors de mon stage chez AQUATEC et de mon projet PFA. Un capteur SEN0189 mesure la qualité de l’eau, un ESP8266 convertit la tension en NTU et transmet les mesures en Wi-Fi vers Firebase Realtime Database, visualisées en temps réel sur l’application Flutter « Turbidity_app ».</p>
           <p>Côté ESP32, migration vers l’API ADC d’ESP-IDF 5.x, calibration précise et simulation du capteur sous Proteus et Wokwi avec modélisation d’une puce personnalisée.</p>
           <div class="tags"><span>ESP8266</span><span>ESP32</span><span>ESP-IDF</span><span>Firebase</span><span>Flutter</span><span>Wokwi</span><span>Proteus</span></div>
@@ -611,8 +649,8 @@ html[lang="en"] .l-fr{display:none}
         </div>
       </article>
 
-      <article class="featured reveal" data-cat="embedded iot mobile">
-        <h3>Bike Tracker on STM32L4 <span class="badge done">Completed</span></h3>
+      <article class="featured reveal" data-cat="embedded iot mobile" data-video="videos/demo_bike_tracker.mp4" data-title="Video Demo — Bike Tracker on STM32L4" role="button" tabindex="0" aria-label="Watch Bike Tracker demo video">
+        <h3>Bike Tracker on STM32L4 <span class="badge done">Completed</span><span class="demo-pill">▶ Watch demo</span></h3>
         <div class="meta">2026 · STM32L475 (B-L475E-IOT01A2), FreeRTOS (CMSIS-RTOS v2), NEO-6M GPS, QSPI Flash, BLE (BlueNRG-MS), LSM6DSL, Flutter, SQLite, Firebase</div>
         <p>Autonomous bicycle tracker built on a "store-and-forward" architecture. The B-L475E-IOT01A2 board acquires u-blox NEO-6M GPS frames (circular DMA on UART4), logs validated fixes (HDOP ≤ 10, ≥ 900 ms interval) into a persistent circular FIFO in QSPI flash (MX25R6435F, 32-byte records with CRC-16), and streams them over BLE (Nordic UART service) to a Flutter mobile app that caches points in SQLite before syncing them to Firebase Realtime Database over Wi-Fi.</p>
         <ol class="chain" aria-label="Bike Tracker processing chain">
@@ -632,10 +670,10 @@ html[lang="en"] .l-fr{display:none}
     </div>
 
     <div style="margin-top:28px">
-      <div class="proj reveal" data-cat="iot embedded mobile">
+      <div class="proj reveal" data-cat="iot embedded mobile" data-video="videos/demo_turbidity_pfa.mp4" data-title="Video Demo — Swimming Pool Water Turbidity Monitoring (PFA / AQUATEC)" role="button" tabindex="0" aria-label="Watch PFA water turbidity demo video">
         <div class="year">2026</div>
         <div>
-          <h3>Swimming pool water turbidity monitoring</h3>
+          <h3>Swimming pool water turbidity monitoring <span class="demo-pill">▶ Watch demo</span></h3>
           <p>Built during my internship at AQUATEC and PFA project. A SEN0189 sensor measures water quality, an ESP8266 converts voltage to NTU and streams data over Wi-Fi to Firebase Realtime Database, displayed live on my Flutter app "Turbidity_app".</p>
           <p>On ESP32, migrated firmware to the ESP-IDF 5.x ADC API, refined calibration, and simulated the sensor in Proteus and Wokwi using a custom chip model.</p>
           <div class="tags"><span>ESP8266</span><span>ESP32</span><span>ESP-IDF</span><span>Firebase</span><span>Flutter</span><span>Wokwi</span><span>Proteus</span></div>
@@ -896,6 +934,71 @@ html[lang="en"] .l-fr{display:none}
     d.querySelectorAll(".chain").forEach(function(c){ioChain.observe(c)});
   };
   triggerReveals();
+})();
+</script>
+
+<div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+  <div class="vmodal-box">
+    <div class="vmodal-head">
+      <h3 id="videoModalTitle">Démo vidéo</h3>
+      <button type="button" class="vmodal-close" id="videoModalClose" aria-label="Fermer la vidéo">✕</button>
+    </div>
+    <video class="vmodal-player" id="videoModalPlayer" controls playsinline preload="metadata"></video>
+    <p class="vmodal-hint" id="videoModalHint"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var modal = document.getElementById("videoModal");
+  var player = document.getElementById("videoModalPlayer");
+  var titleEl = document.getElementById("videoModalTitle");
+  var hintEl = document.getElementById("videoModalHint");
+  var closeBtn = document.getElementById("videoModalClose");
+
+  function openDemo(card) {
+    var src = card.getAttribute("data-video");
+    if (!src) return;
+    var fr = document.documentElement.lang !== "en";
+    titleEl.textContent = card.getAttribute("data-title") || (fr ? "Démo vidéo" : "Video Demo");
+    hintEl.textContent = fr
+      ? "Fichier vidéo lié : " + src + " (placez votre vidéo MP4 à cet emplacement)."
+      : "Linked video file: " + src + " (place your MP4 recording at this path).";
+    player.src = src;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    player.play().catch(function(){});
+  }
+
+  function closeDemo() {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("click", function(e) {
+    if (e.target.closest("a, button")) return;
+    var card = e.target.closest("[data-video]");
+    if (card) {
+      openDemo(card);
+      return;
+    }
+    if (e.target === modal || e.target.closest("#videoModalClose")) {
+      closeDemo();
+    }
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && !modal.hidden) {
+      closeDemo();
+    }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-video]")) {
+      e.preventDefault();
+      openDemo(e.target);
+    }
+  });
 })();
 </script>
 </body>
