@@ -405,7 +405,7 @@ html[lang="en"] .l-fr{display:none}
         </div>
       </article>
 
-      <article class="featured reveal" data-cat="embedded iot mobile" data-video="videos/demo_bike_tracker.gif" data-title="Démo vidéo — Bike Tracker sur STM32L4" role="button" tabindex="0" aria-label="Voir la vidéo démo du projet Bike Tracker">
+      <article class="featured reveal" data-cat="embedded iot mobile" data-video="videos/demo_bike_tracker.mp4" data-title="Démo vidéo — Bike Tracker sur STM32L4" role="button" tabindex="0" aria-label="Voir la vidéo démo du projet Bike Tracker">
         <h3>Bike Tracker sur STM32L4 <span class="badge done">Terminé</span><span class="demo-pill">▶ Voir la démo</span></h3>
         <div class="meta">2026 · STM32L475 (B-L475E-IOT01A2), FreeRTOS (CMSIS-RTOS v2), GPS NEO-6M, Flash QSPI, BLE (BlueNRG-MS), LSM6DSL, Flutter, SQLite, Firebase</div>
         <p>Traceur de vélo autonome reposant sur le principe « stocker puis transmettre ». La carte B-L475E-IOT01A2 lit le GPS u-blox NEO-6M (DMA circulaire sur UART4), stocke chaque point validé (HDOP ≤ 10, cadence ≥ 900 ms) dans une file FIFO circulaire persistante en flash QSPI (MX25R6435F, enregistrements de 32 octets avec CRC-16), puis transmet les données en BLE (service Nordic UART) vers une application Flutter qui les sauvegarde localement dans SQLite avant de les synchroniser vers Firebase Realtime Database dès qu’une connexion Wi-Fi est disponible.</p>
