@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sabrine_Ellough_Portfolio-v3 – Ingénieure systèmes embarqués et IoT</title>
+<title>Sabrine Ellough – Ingénieure systèmes embarqués, IoT &amp; IA embarquée</title>
+<meta name="description" content="Portfolio de Sabrine Ellough, élève ingénieure en systèmes embarqués et objets connectés (ISI Ariana). STM32, ESP32, Jetson Nano, ROS 2, Flutter. À la recherche d'un stage PFE 2027.">
+<meta name="theme-color" content="#26D9C4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sabrine Ellough – Systèmes embarqués, IoT &amp; IA embarquée">
+<meta property="og:description" content="Du capteur au cloud : STM32, ESP32, Jetson Nano, ROS 2, Flutter. Disponible pour un stage PFE 2027.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2326D9C4'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%2306302C'%3ESE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sabrine Ellough","jobTitle":"Élève ingénieure en systèmes embarqués et objets connectés","email":"mailto:sabrine.ellough@gmail.com","telephone":"+21696949612","alumniOf":"Institut Supérieur d'Informatique, Tunis (Al Manar)","address":{"@type":"PostalAddress","addressLocality":"Ariana","addressCountry":"TN"},"sameAs":["https://www.linkedin.com/in/sabrine-ellough","https://github.com/sabrinellough"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -40,7 +48,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--tex
 
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--green),var(--brand),var(--amber));z-index:100;transition:width .1s ease-out}
 
-.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.14;pointer-events:none;animation:floatBg 45s linear infinite}
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.14;pointer-events:none;will-change:transform;animation:floatBg 45s linear infinite}
 @keyframes floatBg{0%{transform:translateY(0)}50%{transform:translateY(-24px)}100%{transform:translateY(0)}}
 
 a{color:var(--green);transition:color .2s ease}
@@ -319,9 +327,70 @@ html[lang="en"] .l-fr{display:none}
 .vmodal-hint {
   margin: 10px 0 0; font-size: .86rem; color: var(--muted); max-width: none;
 }
+
+/* ===== v6 ===== */
+.stats{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stats li{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 14px;text-align:center;box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease}
+.stats li:hover{transform:translateY(-3px);border-color:var(--brand)}
+.stats b{display:block;font-family:var(--display);font-size:2rem;line-height:1.1;color:var(--green)}
+.stats span{color:var(--muted);font-size:.9rem}
+.tl-title{font-size:1.15rem;color:var(--green);margin:0 0 14px}
+.tl + .tl-title{margin-top:30px}
+.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:var(--on-brand);font-size:1.25rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow-hover);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease;z-index:60}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{transform:translateY(-3px)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.totop{right:12px;bottom:12px}}
+.role{--rb:linear-gradient(110deg,var(--green) 0%,var(--green) 28%,#14B8A6 43%,#0FD6C0 50%,#14B8A6 57%,#0FA596 72%,var(--green) 100%)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .role{background-image:var(--rb)}}
+:root[data-theme="light"] .role{background-image:var(--rb)}
+/* ===== v7 dynamique ===== */
+.typed{font:600 1.15rem var(--text);margin:0 0 14px;min-height:1.7em;color:var(--ink)}
+.typed .t-word{color:var(--green)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--green);margin-left:3px;vertical-align:-.18em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero,.featured,.proj,.skill-box,.stats li{position:relative}
+.hero::after,.featured::before,.proj::before,.skill-box::before,.stats li::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(38,217,196,.17),transparent 62%)}
+.hero::after{opacity:1;background:radial-gradient(520px circle at var(--mx,80%) var(--my,10%),rgba(38,217,196,.18),transparent 60%)}
+.featured:hover::before,.proj:hover::before,.skill-box:hover::before,.stats li:hover::before{opacity:1}
+@media (hover:hover){
+  .featured.reveal.in:hover,.proj.reveal.in:hover{transform:perspective(1000px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s ease-out,box-shadow .3s ease,border-color .3s ease}
+  .btn.primary:hover,.btn.ghost:hover{transform:translate(var(--tx,0px),calc(var(--ty,0px) - 3px))}
+  .btn{transform:translate(var(--tx,0px),var(--ty,0px))}
+}
+.chain li.hot{border-color:var(--brand);background:var(--surface);transform:translateY(-4px);box-shadow:0 10px 20px -10px rgba(38,217,196,.7)}
+.chain li.hot::before{animation:ping 1.2s ease-out}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(38,217,196,.7)}100%{box-shadow:0 0 0 12px rgba(38,217,196,0)}}
+.js .tl:not(.go) dt,.js .tl:not(.go) dd{opacity:0;transform:translateX(-18px)}
+.tl dt,.tl dd{transition:opacity .55s ease,transform .55s cubic-bezier(.16,1,.3,1),border-color .25s ease}
+.tl.go dt:nth-of-type(1),.tl.go dd:nth-of-type(1){transition-delay:.05s}
+.tl.go dt:nth-of-type(2),.tl.go dd:nth-of-type(2){transition-delay:.2s}
+.tl.go dt:nth-of-type(3),.tl.go dd:nth-of-type(3){transition-delay:.35s}
+.tl.go dt:nth-of-type(4),.tl.go dd:nth-of-type(4){transition-delay:.5s}
+.js .skill-box:not(.go) .stack li{opacity:0;transform:scale(.85) translateY(8px)}
+.skill-box .stack li{transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1),background-color .2s ease,border-color .2s ease,box-shadow .2s ease;transition-delay:calc(var(--i,0)*35ms)}
+.skill-box .stack li:hover{transition-delay:0s}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.pop{animation:pop .5s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion:reduce){
+  .caret{animation:none}.pop{animation:none}
+  .js .tl:not(.go) dt,.js .tl:not(.go) dd,.js .skill-box:not(.go) .stack li{opacity:1!important;transform:none!important}
+}
+@media print{
+  .bg,.scroll-progress,nav,.filters,.cta,.cform,.social-links,.totop,.vmodal,.demo-pill,.status-pill .pulse-dot{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .reveal,.chain.go li{opacity:1!important;transform:none!important;animation:none!important}
+  .hero,.featured,.proj,.tl,.skill-box,.cols>div,.stats li{box-shadow:none!important;border-color:#999;break-inside:avoid;background:#fff}
+  .role{background:none;color:#0B7F74;-webkit-text-fill-color:#0B7F74;animation:none}
+  .contact{background:none;border:1px solid #999;color:#000}
+  a{color:#000}
+  section{padding-top:24px}
+}
 </style>
 </head>
 <body>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -356,9 +425,10 @@ html[lang="en"] .l-fr{display:none}
   </nav>
 
   <header class="hero">
-    <div class="status-pill"><span class="pulse-dot"></span>Disponible pour un stage PFE (Embarqué / IoT / Edge AI)</div>
+    <div class="status-pill"><span class="pulse-dot"></span>Disponible pour un stage PFE 2027 (Embarqué / IoT / Edge AI)</div>
     <h1>Sabrine Ellough</h1>
-    <div class="role">Ingénieure systèmes embarqués, IoT &amp; IA embarquée</div>
+    <div class="role">Future ingénieure en systèmes embarqués, IoT &amp; IA embarquée</div>
+    <p class="typed" aria-label="Je construis des objets connectés, des robots autonomes, de l’IA embarquée et des applications mobiles."><span aria-hidden="true">Je construis </span><span class="t-word" aria-hidden="true" data-words="des objets connectés|des robots autonomes|de l’IA embarquée|des applications mobiles">des objets connectés</span><span class="caret" aria-hidden="true"></span></p>
     <p>Étudiante en cycle ingénieur à l’Institut Supérieur d’Informatique d’Ariana (Al Manar), je conçois des systèmes complets : du capteur et du microcontrôleur jusqu’au déploiement d’intelligence artificielle sur cible embarquée, au cloud et à l’application mobile.</p>
     <div class="cta">
       <a class="btn primary" href="#projets-fr">Explorer mes projets</a>
@@ -373,6 +443,13 @@ html[lang="en"] .l-fr{display:none}
       <a class="btn ghost" href="mailto:sabrine.ellough@gmail.com">Me contacter</a>
     </div>
   </header>
+
+  <ul class="stats reveal" aria-label="Chiffres clés">
+    <li><b data-count="4">4</b><span>stages réalisés</span></li>
+    <li><b data-count="7">7</b><span>projets présentés</span></li>
+    <li><b data-count="4">4</b><span>certifications</span></li>
+    <li><b data-count="3">3</b><span>langues parlées</span></li>
+  </ul>
 
   <section id="projets-fr">
     <h2>Projets</h2>
@@ -463,12 +540,13 @@ html[lang="en"] .l-fr{display:none}
         </div>
       </div>
 
-      <div class="proj reveal" data-cat="iot mobile">
+      <div class="proj reveal" data-cat="iot embedded mobile" data-video="videos/demo_smart_home.mp4" data-poster="videos/poster_smart_home.jpg" data-title="Démo vidéo — Maison intelligente (Smart Home)" role="button" tabindex="0" aria-label="Voir la vidéo démo du projet Maison intelligente">
         <div class="year">2024</div>
         <div>
-          <h3>Maison intelligente (Smart Home)</h3>
-          <p>Habitat connecté piloté à distance via une application mobile Flutter et Blynk autour d’un microcontrôleur ESP32.</p>
-          <div class="tags"><span>ESP32</span><span>Flutter</span><span>Blynk</span></div>
+          <h3>Maison intelligente (Smart Home) <span class="demo-pill">▶ Voir la démo</span></h3>
+          <p>Maquette de maison connectée (57 × 52 cm) réalisée en équipe de quatre pour le mini-projet Systèmes à microprocesseurs (ISI, 2023-2024). Un ESP32 et une carte Arduino UNO automatisent le contrôle d’accès par badge RFID, l’éclairage avec détecteur de mouvement PIR, la porte de garage motorisée, la ventilation selon la température et l’humidité (DHT11) et la détection de fuite de gaz avec alarme sonore.</p>
+          <p>Le système se supervise à distance depuis une application mobile et un tableau de bord web Blynk. Le scénario de simulation de présence a été validé sous Proteus (Isis).</p>
+          <div class="tags"><span>ESP32</span><span>Arduino UNO</span><span>RFID</span><span>PIR</span><span>DHT11</span><span>Capteur de gaz</span><span>Blynk</span><span>Flutter</span><span>Proteus</span></div>
         </div>
       </div>
     </div>
@@ -476,6 +554,7 @@ html[lang="en"] .l-fr{display:none}
 
   <section id="parcours-fr" class="reveal">
     <h2>Parcours</h2>
+    <h3 class="tl-title">Expérience</h3>
     <dl class="tl">
       <dt>06/2026 – 07/2026</dt>
       <dd><b>Stage d’été, AQUATEC</b><br>Développement de l’application mobile « Turbidity_app » (Flutter-Dart, Firebase) pour la surveillance continue de la turbidité de l’eau des piscines.</dd>
@@ -485,6 +564,9 @@ html[lang="en"] .l-fr{display:none}
       <dd><b>Stage de fin de licence, Bako Motors</b><br>Développement de l’application « MyBako » (Flutter-Dart, SQLite) pour le suivi de l’état d’un véhicule en temps réel avec système matériel de géolocalisation.</dd>
       <dt>07/2022 – 09/2022</dt>
       <dd><b>Stage de perfectionnement, Bee Cooders</b><br>Développement de l’application « Infinity_Travel » pour une agence de voyage (Flutter-Dart, Firebase).</dd>
+    </dl>
+    <h3 class="tl-title">Formation</h3>
+    <dl class="tl">
       <dt>2023 – aujourd’hui</dt>
       <dd><b>Cycle ingénieur en technologie de l’informatique</b><br>Spécialité Systèmes Embarqués et Objets Connectés, Institut Supérieur d’Informatique (ISI), Tunis (Al Manar).</dd>
       <dt>2021 – 2023</dt>
@@ -600,9 +682,10 @@ html[lang="en"] .l-fr{display:none}
   </nav>
 
   <header class="hero">
-    <div class="status-pill"><span class="pulse-dot"></span>Available for a Final-Year Internship (PFE · Embedded / IoT / Edge AI)</div>
+    <div class="status-pill"><span class="pulse-dot"></span>Available for a 2027 Final-Year Internship (PFE · Embedded / IoT / Edge AI)</div>
     <h1>Sabrine Ellough</h1>
-    <div class="role">Embedded Systems, IoT &amp; Edge AI Engineer</div>
+    <div class="role">Embedded Systems, IoT &amp; Edge AI Engineering Student</div>
+    <p class="typed" aria-label="I build connected devices, autonomous robots, edge AI systems and mobile apps."><span aria-hidden="true">I build </span><span class="t-word" aria-hidden="true" data-words="connected devices|autonomous robots|edge AI systems|mobile apps">connected devices</span><span class="caret" aria-hidden="true"></span></p>
     <p>Engineering student at the Higher Institute of Computer Science of Ariana (Al Manar). I design end-to-end systems: from sensors and microcontrollers to edge AI deployment, cloud backends, and mobile applications.</p>
     <div class="cta">
       <a class="btn primary" href="#projets-en">Explore my projects</a>
@@ -617,6 +700,13 @@ html[lang="en"] .l-fr{display:none}
       <a class="btn ghost" href="mailto:sabrine.ellough@gmail.com">Email me</a>
     </div>
   </header>
+
+  <ul class="stats reveal" aria-label="Key figures">
+    <li><b data-count="4">4</b><span>internships completed</span></li>
+    <li><b data-count="7">7</b><span>featured projects</span></li>
+    <li><b data-count="4">4</b><span>certifications</span></li>
+    <li><b data-count="3">3</b><span>languages spoken</span></li>
+  </ul>
 
   <section id="projets-en">
     <h2>Projects</h2>
@@ -707,12 +797,13 @@ html[lang="en"] .l-fr{display:none}
         </div>
       </div>
 
-      <div class="proj reveal" data-cat="iot mobile">
+      <div class="proj reveal" data-cat="iot embedded mobile" data-video="videos/demo_smart_home.mp4" data-poster="videos/poster_smart_home.jpg" data-title="Video Demo — Smart Home" role="button" tabindex="0" aria-label="Watch Smart Home demo video">
         <div class="year">2024</div>
         <div>
-          <h3>Smart home</h3>
-          <p>Connected home remotely controlled through a Flutter and Blynk mobile app around an ESP32 microcontroller.</p>
-          <div class="tags"><span>ESP32</span><span>Flutter</span><span>Blynk</span></div>
+          <h3>Smart home <span class="demo-pill">▶ Watch demo</span></h3>
+          <p>Connected house model (57 × 52 cm) built by a team of four for the Microprocessor Systems mini-project (ISI, 2023-2024). An ESP32 and an Arduino UNO automate RFID badge access control, motion-sensor lighting (PIR), a motorized garage door, ventilation driven by temperature and humidity (DHT11), and gas-leak detection with an audible alarm.</p>
+          <p>The system is monitored remotely from a mobile app and a Blynk web dashboard. A presence-simulation scenario was validated in Proteus (Isis).</p>
+          <div class="tags"><span>ESP32</span><span>Arduino UNO</span><span>RFID</span><span>PIR</span><span>DHT11</span><span>Gas sensor</span><span>Blynk</span><span>Flutter</span><span>Proteus</span></div>
         </div>
       </div>
     </div>
@@ -720,6 +811,7 @@ html[lang="en"] .l-fr{display:none}
 
   <section id="parcours-en" class="reveal">
     <h2>Background</h2>
+    <h3 class="tl-title">Experience</h3>
     <dl class="tl">
       <dt>06/2026 – 07/2026</dt>
       <dd><b>Summer internship, AQUATEC</b><br>"Turbidity_app" mobile application (Flutter-Dart, Firebase) for continuous monitoring of swimming pool water turbidity.</dd>
@@ -729,6 +821,9 @@ html[lang="en"] .l-fr{display:none}
       <dd><b>Bachelor's final-year project internship, Bako Motors</b><br>"MyBako" application (Flutter-Dart, SQLite) to track a vehicle's status in real time, with a geolocation hardware system.</dd>
       <dt>07/2022 – 09/2022</dt>
       <dd><b>Professional development internship, Bee Cooders</b><br>"Infinity_Travel" application for a travel agency (Flutter-Dart, Firebase).</dd>
+    </dl>
+    <h3 class="tl-title">Education</h3>
+    <dl class="tl">
       <dt>2023 – present</dt>
       <dd><b>Engineering cycle in information technology</b><br>Embedded Systems and Connected Objects, Higher Institute of Computer Science (ISI), Tunis (Al Manar).</dd>
       <dt>2021 – 2023</dt>
@@ -837,7 +932,7 @@ html[lang="en"] .l-fr{display:none}
 
 <script>
 (function(){
-  var T={fr:"Sabrine_Ellough_Portfolio-v3 – Ingénieure systèmes embarqués et IoT",en:"Sabrine_Ellough_Portfolio-v3 – Embedded Systems and IoT Engineer"};
+  var T={fr:"Sabrine Ellough – Ingénieure systèmes embarqués, IoT & IA embarquée",en:"Sabrine Ellough – Embedded Systems, IoT & Edge AI Engineering Student"};
   function set(l){document.documentElement.lang=l;document.title=T[l];try{localStorage.setItem("lang",l)}catch(e){}}
   var l=null;try{l=localStorage.getItem("lang")}catch(e){}
   if(l!=="fr"&&l!=="en")l=(navigator.language||"fr").slice(0,2)==="fr"?"fr":"en";
@@ -879,7 +974,7 @@ html[lang="en"] .l-fr{display:none}
       var status=fm.querySelector(".cstatus");
       if(!status){
         status=d.createElement("div");
-        status.className="cstatus";
+        status.className="cstatus";status.setAttribute("role","status");
         status.style.cssText="margin-top:8px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,0.92);color:#06302C;font-size:.94rem;line-height:1.45";
         fm.appendChild(status);
       }
@@ -912,7 +1007,7 @@ html[lang="en"] .l-fr{display:none}
       if(w.offsetParent===null)return;
       var cur=null;
       w.querySelectorAll("section[id]").forEach(function(s){if(s.getBoundingClientRect().top<160)cur=s.id});
-      w.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)});
+      w.querySelectorAll("nav a").forEach(function(a){var on=a.getAttribute("href")==="#"+cur;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
     });
   }
   addEventListener("scroll",onScroll,{passive:true});
@@ -955,27 +1050,36 @@ html[lang="en"] .l-fr{display:none}
   var titleEl = document.getElementById("videoModalTitle");
   var hintEl = document.getElementById("videoModalHint");
   var closeBtn = document.getElementById("videoModalClose");
+  var lastFocus = null;
 
   function openDemo(card) {
     var src = card.getAttribute("data-video");
     if (!src) return;
     var fr = document.documentElement.lang !== "en";
     titleEl.textContent = card.getAttribute("data-title") || (fr ? "Démo vidéo" : "Video Demo");
-    hintEl.textContent = fr
-      ? "Fichier vidéo lié : " + src + " (placez votre vidéo MP4 à cet emplacement)."
-      : "Linked video file: " + src + " (place your MP4 recording at this path).";
+    hintEl.textContent = "";
+    lastFocus = card;
+    player.onerror = function () {
+      hintEl.textContent = fr
+        ? "La vidéo n’est pas disponible pour le moment. Contactez-moi pour une démonstration."
+        : "The video is not available right now. Contact me for a live demo.";
+    };
+    player.poster = card.getAttribute("data-poster") || "";
     player.src = src;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    closeBtn.focus();
     player.play().catch(function(){});
   }
 
   function closeDemo() {
+    player.onerror = null;
     player.pause();
     player.removeAttribute("src");
     player.load();
     modal.hidden = true;
     document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
   }
 
   document.addEventListener("click", function(e) {
@@ -991,6 +1095,11 @@ html[lang="en"] .l-fr{display:none}
   });
 
   document.addEventListener("keydown", function(e) {
+    if (e.key === "Tab" && !modal.hidden) {
+      var ff = [closeBtn, player], ii = ff.indexOf(document.activeElement);
+      if (ii === -1 || (e.shiftKey && ii === 0)) { e.preventDefault(); ff[e.shiftKey ? 1 : 0].focus(); }
+      else if (!e.shiftKey && ii === 1) { e.preventDefault(); ff[0].focus(); }
+    }
     if (e.key === "Escape" && !modal.hidden) {
       closeDemo();
     }
@@ -998,6 +1107,101 @@ html[lang="en"] .l-fr{display:none}
       e.preventDefault();
       openDemo(e.target);
     }
+  });
+})();
+</script>
+<button type="button" class="totop" id="toTop" aria-label="Retour en haut / Back to top">↑</button>
+<script>
+(function(){
+  var d=document,t=d.getElementById("toTop");
+  addEventListener("scroll",function(){t.classList.toggle("show",scrollY>700)},{passive:true});
+  t.addEventListener("click",function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function count(el){
+    var end=+el.getAttribute("data-count"),t0=null;
+    function step(ts){t0=t0||ts;var p=Math.min(1,(ts-t0)/900);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+    el.textContent="0";requestAnimationFrame(step);
+  }
+  if(!reduce&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){count(x.target);io.unobserve(x.target)}})},{threshold:.6});
+    d.querySelectorAll("[data-count]").forEach(function(b){if(b.offsetParent!==null)io.observe(b)});
+    d.addEventListener("click",function(e){if(e.target.closest(".langbtn"))setTimeout(function(){d.querySelectorAll("[data-count]").forEach(function(b){b.textContent=b.getAttribute("data-count")})},0)});
+  }
+})();
+</script>
+<script>
+(function(){
+  var d=document,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover)").matches;
+  d.documentElement.classList.add("js");
+
+  /* Machine à écrire */
+  d.querySelectorAll(".typed").forEach(function(p){
+    var w=p.querySelector(".t-word"),words=w.getAttribute("data-words").split("|");
+    if(reduce){w.textContent=words[0];return}
+    var i=0,j=words[0].length,del=false;
+    (function tick(){
+      var cur=words[i],delay=del?32:68;
+      j+=del?-1:1;w.textContent=cur.slice(0,j);
+      if(!del&&j===cur.length){del=true;delay=1700}
+      else if(del&&j===0){del=false;i=(i+1)%words.length;delay=320}
+      setTimeout(tick,delay);
+    })();
+  });
+
+  /* Projecteur curseur + inclinaison 3D + boutons magnétiques */
+  var last=null;
+  function reset(c){if(c){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}}
+  d.addEventListener("pointermove",function(e){
+    if(e.pointerType==="touch")return;
+    var c=e.target.closest&&e.target.closest(".hero,.featured,.proj,.skill-box,.stats li");
+    if(c){
+      var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px");
+      if(!reduce&&fine&&(c.classList.contains("featured")||c.classList.contains("proj"))){
+        c.style.setProperty("--ry",((x/r.width-.5)*3.5).toFixed(2)+"deg");
+        c.style.setProperty("--rx",((.5-y/r.height)*3.5).toFixed(2)+"deg");
+      }
+    }
+    if(last&&last!==c)reset(last);
+    last=c;
+    if(!reduce&&fine){
+      d.querySelectorAll(".btn").forEach(function(b){
+        var r=b.getBoundingClientRect();if(!r.width||b.offsetParent===null)return;
+        var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+        if(Math.abs(dx)<r.width*.9&&Math.abs(dy)<r.height*1.6){b.style.setProperty("--tx",(dx*.18).toFixed(1)+"px");b.style.setProperty("--ty",(dy*.25).toFixed(1)+"px")}
+        else{b.style.removeProperty("--tx");b.style.removeProperty("--ty")}
+      });
+    }
+  },{passive:true});
+  d.addEventListener("pointerleave",function(){reset(last);d.querySelectorAll(".btn").forEach(function(b){b.style.removeProperty("--tx");b.style.removeProperty("--ty")})});
+
+  /* Entrées au scroll : timeline, compétences */
+  d.querySelectorAll(".skill-box .stack").forEach(function(u){u.querySelectorAll("li").forEach(function(li,k){li.style.setProperty("--i",k)})});
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("go");io.unobserve(x.target)}})},{threshold:.15});
+    d.querySelectorAll(".tl,.skill-box").forEach(function(el){io.observe(el)});
+  }else d.querySelectorAll(".tl,.skill-box").forEach(function(el){el.classList.add("go")});
+
+  /* Flux de données : les étapes de chaque chaîne s'allument tour à tour */
+  if(!reduce){
+    var vis=new Set(),n=0;
+    var cio=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?vis.add(x.target):vis.delete(x.target)})},{threshold:.4});
+    d.querySelectorAll(".chain").forEach(function(c){cio.observe(c)});
+    setInterval(function(){
+      if(d.hidden)return;n++;
+      vis.forEach(function(c){
+        var li=c.querySelectorAll("li");li.forEach(function(el){el.classList.remove("hot")});
+        li[n%li.length].classList.add("hot");
+      });
+    },1300);
+  }
+
+  /* Animation à l'affichage lors du filtrage */
+  d.addEventListener("click",function(e){
+    if(!e.target.closest(".fbtn"))return;
+    d.querySelectorAll("[data-cat]").forEach(function(c){
+      if(c.hidden)return;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+    });
   });
 })();
 </script>
